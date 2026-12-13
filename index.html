@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Task Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>TaskFlow</h1>
+        <p>Manage your tasks and stay organized</p>
+    </header>
+    <main class="container">
+        <section class="task-form">
+            <h2>Add New Task</h2>
+            <div class="form-controls">
+                <input type="text" placeholder="Enter your task">
+                <select>
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <button type="button">Add Task</button>
+            </div>
+        </section>
+        <section class="board">
+            <section class="column">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span class="task-count">(2)</span>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Design Login Page</h3>
+                    <span class="priority-high">High</span>
+                    <p class="due-date">Due: Dec 12, 2026</p>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Create Wireframes</h3>
+                    <span class="priority-medium">Medium</span>
+                    <p class="due-date">Due: Dec 14, 2026</p>
+                </div>
+            </section>
+            <section class="column">
+                <div class="column-header">
+                    <h2>In Progress</h2>
+                    <span class="task-count">(2)</span>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Develop Homepage</h3>
+                    <span class="priority-high">High</span>
+                    <p class="due-date">Due: Dec 15, 2026</p>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Design Dashboard</h3>
+                    <span class="priority-low">Low</span>
+                    <p class="due-date">Due: Dec 17, 2026</p>
+                </div>
+            </section>
+            <section class="column">
+                <div class="column-header">
+                    <h2>Done</h2>
+                    <span class="task-count">(2)</span>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Setup Project Repository</h3>
+                    <span class="priority-low">Low</span>
+                    <p class="due-date">Due: Dec 08, 2026</p>
+                </div>
+                <div class="task-card">
+                    <h3 class="task-title">Install Development Tools</h3>
+                    <span class="priority-medium">Medium</span>
+                    <p class="due-date">Due: Dec 09, 2026</p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
