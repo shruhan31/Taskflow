@@ -50,6 +50,7 @@ body {
 }
 .form-controls input {
     flex: 1;
+    min-width: 0;
 }
 .form-controls button {
     padding: 12px 22px;
@@ -73,6 +74,7 @@ body {
     padding: 18px;
     border-radius: 8px;
     min-height: 350px;
+    min-width: 0;
 }
 .column-header {
     display: flex;
@@ -100,6 +102,7 @@ body {
 .task-title {
     font-size: 16px;
     margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 .due-date {
     margin-top: 12px;
@@ -134,6 +137,40 @@ body {
 .priority-low {
     color: var(--low-color);
     background-color: var(--low-bg);
+}
+.task-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.task-buttons button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+.move-left,
+.move-right {
+    background-color: #2563eb;
+}
+.move-left:hover,
+.move-right:hover {
+    background-color: #1d4ed8;
+}
+.delete-btn {
+    background-color: #dc2626;
+    margin-left: auto;
+}
+.delete-btn:hover {
+    background-color: darkred;
+}
+.task-buttons button:disabled {
+    background-color: lightgray;
+    color: #666;
+    cursor: not-allowed;
 }
 @media (max-width: 700px) {
     .board {

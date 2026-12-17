@@ -14,64 +14,37 @@
     <main class="container">
         <section class="task-form">
             <h2>Add New Task</h2>
-            <div class="form-controls">
-                <input type="text" placeholder="Enter your task">
-                <select>
+            <form class="form-controls" id="task-form">
+                <input type="text" id="task-input" placeholder="Enter your task">
+                <select id="priority">
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
                     <option value="high">High Priority</option>
                 </select>
-                <button type="button">Add Task</button>
-            </div>
+                <button type="submit">Add Task</button>
+            </form>
         </section>
-        <section class="board">
+        <section class="board" id="board">
             <section class="column">
                 <div class="column-header">
                     <h2>To Do</h2>
-                    <span class="task-count">(2)</span>
+                    <span class="task-count" id="todo-count">(0)</span>
                 </div>
-                <div class="task-card">
-                    <h3 class="task-title">Design Login Page</h3>
-                    <span class="priority-high">High</span>
-                    <p class="due-date">Due: Dec 12, 2026</p>
-                </div>
-                <div class="task-card">
-                    <h3 class="task-title">Create Wireframes</h3>
-                    <span class="priority-medium">Medium</span>
-                    <p class="due-date">Due: Dec 14, 2026</p>
-                </div>
+                <div id="todo"></div>
             </section>
             <section class="column">
                 <div class="column-header">
                     <h2>In Progress</h2>
-                    <span class="task-count">(2)</span>
+                    <span class="task-count" id="doing-count">(0)</span>
                 </div>
-                <div class="task-card">
-                    <h3 class="task-title">Develop Homepage</h3>
-                    <span class="priority-high">High</span>
-                    <p class="due-date">Due: Dec 15, 2026</p>
-                </div>
-                <div class="task-card">
-                    <h3 class="task-title">Design Dashboard</h3>
-                    <span class="priority-low">Low</span>
-                    <p class="due-date">Due: Dec 17, 2026</p>
-                </div>
+                <div id="doing"></div>
             </section>
             <section class="column">
                 <div class="column-header">
                     <h2>Done</h2>
-                    <span class="task-count">(2)</span>
+                    <span class="task-count" id="done-count">(0)</span>
                 </div>
-                <div class="task-card">
-                    <h3 class="task-title">Setup Project Repository</h3>
-                    <span class="priority-low">Low</span>
-                    <p class="due-date">Due: Dec 08, 2026</p>
-                </div>
-                <div class="task-card">
-                    <h3 class="task-title">Install Development Tools</h3>
-                    <span class="priority-medium">Medium</span>
-                    <p class="due-date">Due: Dec 09, 2026</p>
-                </div>
+                <div id="done"></div>
             </section>
         </section>
     </main>
