@@ -64,6 +64,51 @@ body {
 .form-controls button:hover {
     background-color: #1d4ed8;
 }
+.board-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+.board-controls input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+#import-btn {
+    padding: 12px 22px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+#import-btn:hover {
+    background-color: #1d4ed8;
+}
+#import-btn:disabled {
+    background-color: lightgray;
+    color: #666;
+    cursor: not-allowed;
+}
+#import-message {
+    font-size: 14px;
+    margin-bottom: 15px;
+    color: #666;
+}
+#import-message:empty {
+    display: none;
+}
+#import-message.success {
+    color: green;
+}
+#import-message.error {
+    color: #dc2626;
+}
 .board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -177,6 +222,10 @@ body {
         grid-template-columns: 1fr;
     }
     .form-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .board-controls {
         flex-direction: column;
         align-items: stretch;
     }

@@ -11,6 +11,7 @@
         <h1>TaskFlow</h1>
         <p>Manage your tasks and stay organized</p>
     </header>
+
     <main class="container">
         <section class="task-form">
             <h2>Add New Task</h2>
@@ -24,6 +25,14 @@
                 <button type="submit">Add Task</button>
             </form>
         </section>
+
+        <section class="board-controls">
+            <input type="search" id="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+            <button type="button" id="import-btn">Import Sample Tasks</button>
+        </section>
+
+        <p id="import-message" role="status"></p>
+
         <section class="board" id="board">
             <section class="column">
                 <div class="column-header">
@@ -32,6 +41,7 @@
                 </div>
                 <div id="todo"></div>
             </section>
+
             <section class="column">
                 <div class="column-header">
                     <h2>In Progress</h2>
@@ -39,6 +49,7 @@
                 </div>
                 <div id="doing"></div>
             </section>
+
             <section class="column">
                 <div class="column-header">
                     <h2>Done</h2>
@@ -48,6 +59,7 @@
             </section>
         </section>
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>

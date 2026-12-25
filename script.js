@@ -1,57 +1,30 @@
-let tasks = [
-    {
-        id: 1,
-        title: "Design Login Page",
-        priority: "high",
-        status: "todo",
-        dueDate: "Dec 12, 2026"
-    },
-    {
-        id: 2,
-        title: "Create Wireframes",
-        priority: "medium",
-        status: "todo",
-        dueDate: "Dec 14, 2026"
-    },
-    {
-        id: 3,
-        title: "Develop Homepage",
-        priority: "high",
-        status: "doing",
-        dueDate: "Dec 15, 2026"
-    },
-    {
-        id: 4,
-        title: "Design Dashboard",
-        priority: "low",
-        status: "doing",
-        dueDate: "Dec 17, 2026"
-    },
-    {
-        id: 5,
-        title: "Setup Project Repository",
-        priority: "low",
-        status: "done",
-        dueDate: "Dec 08, 2026"
-    },
-    {
-        id: 6,
-        title: "Install Development Tools",
-        priority: "medium",
-        status: "done",
-        dueDate: "Dec 09, 2026"
-    }
-];
+let tasks = [];
+try {
+    tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+}
+catch (error) {
+    tasks = [];
+}
 const statuses = ["todo", "doing", "done"];
 const form = document.getElementById("task-form");
 const taskInput = document.getElementById("task-input");
 const priorityInput = document.getElementById("priority");
 const board = document.getElementById("board");
+const searchInput = document.getElementById("search-input");
+const importBtn = document.getElementById("import-btn");
+const importMessage = document.getElementById("import-message");
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
 function render() {
+    const search = searchInput.value.trim().toLowerCase()
     for (let status of statuses) {
         const column = document.getElementById(status);
         column.innerHTML = "";
-        const columnTasks = tasks.filter(task => task.status === status);
+        const columnTasks = tasks.filter(task =>
+            task.status === status &&
+            task.title.toLowerCase().includes(search)
+        );
         document.getElementById(status + "-count").textContent =
             "(" + columnTasks.length + ")";
         for (let task of columnTasks) {
@@ -88,7 +61,6 @@ form.addEventListener("submit", function(event) {
     event.preventDefault();
     const title = taskInput.value.trim();
     const priority = priorityInput.value;
-
     if (title === "") {
         alert("Please enter a task title");
         return;
@@ -100,26 +72,22 @@ form.addEventListener("submit", function(event) {
         status: "todo",
         dueDate: "Not set"
     };
-
     tasks.push(newTask);
+    saveTasks();
     form.reset();
     render();
 });
 board.addEventListener("click", function(event) {
     const button = event.target;
-
     if (button.tagName !== "BUTTON") {
         return;
     }
     const id = Number(button.dataset.id);
     const task = tasks.find(task => task.id === id);
-
     if (!task) {
         return;
     }
-
     const index = statuses.indexOf(task.status);
-
     if (button.classList.contains("move-left")) {
         if (index > 0) {
             task.status = statuses[index - 1];
@@ -134,7 +102,58 @@ board.addEventListener("click", function(event) {
         if (confirm("Are you sure you want to delete this task?")) {
             tasks = tasks.filter(task => task.id !== id);
         }
+        else {
+            return;
+        }
     }
+    saveTasks();
     render();
 });
+searchInput.addEventListener("input", function() {
+    render();
+});
+async function importTasks() {
+    importBtn.disabled = true;
+    importBtn.textContent = "Importing...";
+    importMessage.textContent = "Importing sample tasks...";
+    importMessage.className = "";
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch tasks");
+        }
+        const data = await response.json();
+        let id = Date.now();
+        for (let item of data) {
+            const newTask = {
+                id: id++,
+                title: item.title,
+                priority: "medium",
+                status: item.completed ? "done" : "todo",
+                dueDate: "Not set"
+            };
+
+            tasks.push(newTask);
+        }
+        saveTasks();
+        render();
+
+        importMessage.textContent = "Sample tasks imported successfully!";
+        importMessage.className = "success";
+    }
+    catch (error) {
+        importMessage.textContent =
+            "Unable to import tasks. Please check your internet connection and try again.";
+
+        importMessage.className = "error";
+    }
+    finally {
+        importBtn.disabled = false;
+        importBtn.textContent = "Import Sample Tasks";
+    }
+}
+importBtn.addEventListener("click", importTasks);
 render();
